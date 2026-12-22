@@ -39,7 +39,7 @@
         <div id="tasks"></div>
       </section>
       <section>
-        <h2>Challenge progress <span id="percent"></span></h2>
+        <h2><b id="history"></b> <span id="percent"></span></h2>
         <progress max="75" aria-label="Challenge progress"></progress>
         <div class="stats">
           <b id="done"></b><b id="streak"></b><b id="left"></b>
@@ -68,8 +68,8 @@
     <input id="file" type="file" accept=".json" hidden />
     <h3>Play together</h3>
     <p>
-      Tap either name to switch checklists. For two devices, open the same link
-      on both. Anyone with it can view and edit both players.
+      Tap a name to select its calendar and settings. For two devices, open the
+      same link on both. Anyone with it can view and edit both players.
     </p>
     <button id="invite">Copy shared link</button
     ><input id="link" readonly hidden aria-label="Shared link" />

@@ -15,7 +15,7 @@ in sw.js when changing assets.
 
 ## Two players
 
-Select either name to switch checklists. Rename each player in Settings.
+Both columns track the displayed date. Select a name for its calendar and settings. Rename each player in Settings.
 Completed days determine the leader, then current streak. Equal scores tie.
 Each person can restart separately. Backups cover the selected player.
 

@@ -84,7 +84,7 @@ function scoreboard() {
       active = i;
       localStorage.setItem(storage + ".player", i);
       state = players[i];
-      visit(Math.min(day, current()));
+      visit(current());
     };
     return count * 100 + streak;
   });
@@ -126,14 +126,40 @@ function render() {
   $("prev").disabled = !day;
   $("next").disabled = day >= current();
   $("today").textContent = elapsed() > 74 ? "Last day" : "Today";
-  $("count").textContent =
-    days[day].toString(2).split("1").length - 1 + " of 6";
+  $("history").textContent = state.data.name + " · Progress";
+  const offsets = players.map(
+    ({ data }) => (+date - Date.parse(data.start)) / 86400000,
+  );
+  const labels = players.map(({ data }, j) => {
+    const mask = data.days[offsets[j]];
+    const n =
+      mask === undefined ? "—" : mask.toString(2).split("1").length - 1 + "/6";
+    return "<span><b></b><sub>" + n + "</sub></span>";
+  });
+  $("count").innerHTML = labels.join("");
+  $("count")
+    .querySelectorAll("b")
+    .forEach((b, i) => (b.textContent = players[i].data.name));
   $("tasks").innerHTML = tasks
-    .map(
-      ([title, desc, path], i) =>
-        `<button aria-pressed="${!!(days[day] & (1 << i))}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg><span>${title}<sub>${desc}</sub></span></button>`,
-    )
+    .map(([title, desc, path], i) => {
+      const controls = players
+        .map(({ data }, j) => {
+          const mask = data.days[offsets[j]];
+          return `<button data-player="${j}" data-day="${offsets[j]}" aria-pressed="${!!(mask & (1 << i))}" ${mask === undefined ? "disabled" : ""}></button>`;
+        })
+        .join("");
+      return `<div class="row"><div class="task"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg><span>${title}<sub>${desc}</sub></span></div>${controls}</div>`;
+    })
     .join("");
+  $("tasks")
+    .querySelectorAll("button")
+    .forEach((button, i) => {
+      const task = tasks[Math.floor(i / 2)];
+      button.setAttribute(
+        "aria-label",
+        players[i % 2].data.name + ", " + task[0] + ", " + task[1],
+      );
+    });
   let streak = 0;
   for (
     let i = current() - (days[current()] !== 63 && elapsed() < 75 ? 1 : 0);
@@ -153,9 +179,9 @@ function render() {
     )
     .join("");
 }
-function change(data) {
-  state.data = data;
-  state.dirty = true;
+function change(data, player = state) {
+  player.data = data;
+  player.dirty = true;
   render();
   if (persist())
     status("Saved on this device" + (enabled ? " · Sync pending" : ""));
@@ -172,14 +198,15 @@ for (const id of ["tasks", "grid"])
   $(id).onclick = (e) => {
     const button = e.target.closest("button");
     if (!button || button.disabled) return;
-    const i = [...$(id).children].indexOf(button);
+    const i = [...$(id).querySelectorAll("button")].indexOf(button);
     if (id === "grid") visit(i);
     else {
-      const data = structuredClone(state.data);
-      data.days[day] ^= 1 << i;
-      change(data);
+      const player = players[button.dataset.player];
+      const data = structuredClone(player.data);
+      data.days[button.dataset.day] ^= 1 << Math.floor(i / 2);
+      change(data, player);
     }
-    $(id).children[i].focus({ preventScroll: true });
+    $(id).querySelectorAll("button")[i].focus({ preventScroll: true });
   };
 $("rename").onclick = () => {
   const name = $("name").value.trim();
