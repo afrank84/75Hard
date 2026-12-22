@@ -26,7 +26,7 @@ const tasks = [
   ],
   [
     "Drink water",
-    "1 gallon • 128 fl oz",
+    "1 liter",
     "M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2 M9 15q0 3 3 3",
   ],
   [
