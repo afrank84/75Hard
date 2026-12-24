@@ -1,4 +1,4 @@
-const version = "75-hard-v3";
+const version = "75-hard-v4";
 const assets = [
   "./",
   "./index.html",
