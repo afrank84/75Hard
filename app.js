@@ -20,9 +20,9 @@ const tasks = [
     "M3 8v8m3-11v14m12-14v14m3-11v8M1 12h22",
   ],
   [
-    "Follow my diet",
-    "No cheat meals or alcohol",
-    "M12 8C2 2 1 15 8 21l4-1 4 1c7-6 6-19-4-13z M12 8Q11 3 17 2Q17 7 12 8",
+    "Check off my daily list",
+    "Complete every item",
+    "M3 6l2 2 4-5M12 6h9M3 13l2 2 4-5M12 13h9M3 20l2 2 4-5M12 20h9",
   ],
   [
     "Drink water",
@@ -30,9 +30,9 @@ const tasks = [
     "M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2 M9 15q0 3 3 3",
   ],
   [
-    "Read 10 pages",
-    "Nonfiction book",
-    "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14",
+    "Practice a foreign language",
+    "Speak, listen, read, or write",
+    "M3 4h18v13H9l-6 4z M7 10h1m3 0h1m3 0h1",
   ],
   [
     "Read scripture",
