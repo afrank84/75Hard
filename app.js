@@ -10,8 +10,8 @@ const iso = () => {
 const fresh = () => ({ start: iso(), days: Array(75).fill(0) });
 const tasks = [
   [
-    "Outdoor workout",
-    "45 minutes",
+    "First workout",
+    "45 minutes • indoors or outdoors",
     "M3 20h18L14 6l-4 7-2-3z M3 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0",
   ],
   [
